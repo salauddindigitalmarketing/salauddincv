@@ -305,6 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!response.ok) throw new Error('Network response was not ok');
       formStatus.textContent = `Thanks, ${name.split(' ')[0]}! Your message has been sent — I'll get back to you soon.`;
       formStatus.className = 'form-status success';
+      if (window.fbq) fbq('track', 'Lead');
       form.reset();
     }).catch(() => {
       formStatus.textContent = 'Sorry, something went wrong — please email me directly at salauddiny16@gmail.com.';
